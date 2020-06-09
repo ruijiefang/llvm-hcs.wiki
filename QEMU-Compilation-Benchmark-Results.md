@@ -17,6 +17,7 @@ PGO+HCS build:
 real    13m35s
 user    49m37s
 ```
+There is a _slight_ performance improvement, although rather insignificant.
 
 Profiling data output:
 ```
