@@ -47,6 +47,7 @@ Detailed summary:
 104647 blocks with count >= 9157 account for 99.99 percentage of the total counts.
 131060 blocks with count >= 1561 account for 99.999 percentage of the total counts.
 ```
+The profiling data is here: https://github.com/ruijiefang/llvm-hcs/tree/master/llvm/profiles. `merged.profdata` contains the profiling data in its final, merged form.
 
 **Script**
 
