@@ -8,7 +8,6 @@ PGO-enabled build:
 ```
 real    13m38.273s
 user    49m49.269s
-sys     2m33.792s
 
 ```
 PGO+HCS build:
