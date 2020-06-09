@@ -47,3 +47,7 @@ Detailed summary:
 104647 blocks with count >= 9157 account for 99.99 percentage of the total counts.
 131060 blocks with count >= 1561 account for 99.999 percentage of the total counts.
 ```
+
+**Script**
+
+The script used to run this benchmark is located here: https://github.com/ruijiefang/llvm-hcs/blob/master/llvm/utils/benchmark-qemu.sh
