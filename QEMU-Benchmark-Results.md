@@ -1,6 +1,6 @@
 ## x86_64 Whole System Emulation: Ubuntu 18.04 Startup+Shutdown Time
 
-** Plot **
+**Plot**
 ![](https://i.imgur.com/znu2Soc.png)
 
 ** HCS Mean:** 3.62 Seconds
