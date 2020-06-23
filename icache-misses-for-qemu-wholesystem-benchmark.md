@@ -1,38 +1,39 @@
 HCS-enabled run:
 ```
 
-       3301.091496      task-clock (msec)         #    0.979 CPUs utilized          
-             5,393      context-switches          #    0.002 M/sec                  
-               239      cpu-migrations            #    0.072 K/sec                  
-             9,794      page-faults               #    0.003 M/sec                  
-     2,859,367,465      cycles                    #    0.866 GHz                    
-     1,797,363,646      instructions              #    0.63  insn per cycle         
-       362,433,750      branches                  #  109.792 M/sec                  
-        11,391,683      branch-misses             #    3.14% of all branches        
-       521,291,906      L1-dcache-loads           #  157.915 M/sec                  
-        60,986,395      L1-dcache-load-misses     #   11.70% of all L1-dcache hits  
-         6,545,201      LLC-loads                 #    1.983 M/sec                  
-           859,735      LLC-load-misses           #   13.14% of all LL-cache hits   
+       3179.306525      task-clock (msec)         #    0.962 CPUs utilized          
+             5,397      context-switches          #    0.002 M/sec                  
+               229      cpu-migrations            #    0.072 K/sec                  
+             9,531      page-faults               #    0.003 M/sec                  
+     2,816,788,590      cycles                    #    0.886 GHz                    
+     1,763,543,757      instructions              #    0.63  insn per cycle         
+       355,066,639      branches                  #  111.681 M/sec                  
+        11,215,947      branch-misses             #    3.16% of all branches        
+       512,650,759      L1-dcache-loads           #  161.246 M/sec                  
+        60,876,348      L1-dcache-load-misses     #   11.87% of all L1-dcache hits  
+         6,765,903      LLC-loads                 #    2.128 M/sec                  
+           856,056      LLC-load-misses           #   12.65% of all LL-cache hits   
 
-       3.372413565 seconds time elapsed
+       3.304043591 seconds time elapsed
+
 
 
 ```
 Baseline:
 ```
- Performance counter stats for './run-good.sh':
 
-       5273.420788      task-clock (msec)         #    0.989 CPUs utilized          
-             6,494      context-switches          #    0.001 M/sec                  
-               291      cpu-migrations            #    0.055 K/sec                  
-             9,553      page-faults               #    0.002 M/sec                  
-     3,014,270,183      cycles                    #    0.572 GHz                    
-     1,927,450,090      instructions              #    0.64  insn per cycle         
-       391,582,597      branches                  #   74.256 M/sec                  
-        12,629,494      branch-misses             #    3.23% of all branches        
-       564,869,843      L1-dcache-loads           #  107.116 M/sec                  
-        65,548,861      L1-dcache-load-misses     #   11.60% of all L1-dcache hits  
-         7,708,286      LLC-loads                 #    1.462 M/sec                  
-           914,686      LLC-load-misses           #   11.87% of all LL-cache hits   
+       3272.444345      task-clock (msec)         #    0.972 CPUs utilized          
+             5,618      context-switches          #    0.002 M/sec                  
+               298      cpu-migrations            #    0.091 K/sec                  
+             9,720      page-faults               #    0.003 M/sec                  
+     2,893,104,749      cycles                    #    0.884 GHz                    
+     1,807,229,561      instructions              #    0.62  insn per cycle         
+       365,296,352      branches                  #  111.628 M/sec                  
+        11,520,090      branch-misses             #    3.15% of all branches        
+       531,652,543      L1-dcache-loads           #  162.463 M/sec                  
+        62,132,367      L1-dcache-load-misses     #   11.69% of all L1-dcache hits  
+         6,952,609      LLC-loads                 #    2.125 M/sec                  
+           877,260      LLC-load-misses           #   12.62% of all LL-cache hits   
 
-       5.331762591 seconds time elapsed
+       3.367710560 seconds time elapsed
+
