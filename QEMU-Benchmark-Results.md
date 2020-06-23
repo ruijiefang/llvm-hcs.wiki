@@ -9,8 +9,6 @@
 
 **Analysis**: qemu startup involves a lot of syscalls, most of which is directly translated in a tight loop via a switch statement to native system calls. Hence the benefits of HCS is not immediately obvious. We might consider running some network/IO intensive applications on the target OS and look at the results again. Alternatively, the rather short startup time is because we configured crontab to call shutdown immediately after crontab gets started by systemd. We can adjust the startup level of crontab to defer running crontab until after everything else has started up, and then shut down the system (instead of shutting down the system once crontab starts).
 
-**HCS Output**: See https://github.com/ruijiefang/qemu_hotcoldsplit_output. Each image represents a function that contains a cold region/cold blocks. The splitted blocks are outlined in red and painted in yellow; the cold but not splitted (basically when HCS decides not to split based on the cost model) are outlined in red and painted in white.
-
 ## What about userspace qemu?
 
 **Indeed**; we can see that the benchmark time for using userspace qemu running x86_64 LLVM to compile postgresql (takes ~15m CPU time for baseline qemu) differs:
@@ -26,6 +24,15 @@ User Time: 53 minutes 47.5 s
 CPU Time: 16 minutes 46.8 s
 User Time: 57 minutes 39.6 s
 ```
+## Other statistics
+
+Utilizing PGO information, our HCS pass identified and tried to split **4332** regions inside `qemu` in total. Of the 4332 regions, we extracted **2911** regions into cold functions. The remaining regions were deemed unprofitable to split; see the log file for penalty/benefit deltas of individual regions for details: https://github.com/ruijiefang/qemu_hotcoldsplit_output/commit/023884091555f1809920f579b618c229aefe539f#diff-cb27c004cbf0f2086c4349d87441420e.
+
+## Exploring the regions
+
+I modified LLVM to dump functions with identified cold blocks and explicitly outline cold/splitted blocks. For detailed graphics, see below:
+
+**HCS Output**: See https://github.com/ruijiefang/qemu_hotcoldsplit_output. Each image represents a function that contains a cold region/cold blocks. The splitted blocks are outlined in red and painted in yellow; the cold but not splitted (basically when HCS decides not to split based on the cost model) are outlined in red and painted in white.
 
 ## For example:
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_accel_init_machine_OUTPUT.dot.png)
