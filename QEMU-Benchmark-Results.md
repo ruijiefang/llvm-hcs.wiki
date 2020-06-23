@@ -1,0 +1,30 @@
+## x86_64 Whole System Emulation: Ubuntu 18.04 Startup+Shutdown Time
+
+** Plot **
+![](https://i.imgur.com/znu2Soc.png)
+
+** HCS Mean:** 3.62 Seconds
+** Baseline Mean:** 3.22 Seconds
+
+**Analysis**: qemu startup involves a lot of syscalls, most of which is directly translated in a tight loop via a switch statement to native system calls. Hence the benefits of HCS is not immediately obvious. We might consider running some network/IO intensive applications on the target OS and look at the results again.
+
+**HCS Output**: See https://github.com/ruijiefang/qemu_hotcoldsplit_output. Each image represents a function that contains a cold region/cold blocks. The splitted blocks are outlined in red and painted in yellow; the cold but not splitted (basically when HCS decides not to split based on the cost model) are outlined in red and painted in white.
+
+## For example:
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_accel_init_machine_OUTPUT.dot.png)
+This function contains an if.then block that has not been extracted.
+
+
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_acpi_pm_evt_read_OUTPUT.dot.png)
+In this function, we see that the entire region has been extracted into a new function.
+
+
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_aio_poll_OUTPUT.dot.png)
+This function contains both cold code that has been extracted (see the region with entry block if.then.i) and that has been deemed unecessary to extract by the cost model (see if.then5).
+
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/blob/master/HCS_audio_cleanup_OUTPUT.dot.png)
+This function contains a very large cold region, all is extracted.
+
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/blob/master/HCS_bdrv_driver_preadv_OUTPUT.dot.png)
+This function contains two small blocks that have not been extracted (if.then15 and if.then59)
+
