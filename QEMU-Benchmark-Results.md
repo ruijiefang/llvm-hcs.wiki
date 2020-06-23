@@ -11,9 +11,11 @@
 
 ## What about userspace qemu?
 
+### Invoking clang to compile `postgresql` via `qemu-x86_64`
 **Indeed**; we can see that the benchmark time for using userspace qemu running x86_64 LLVM to compile postgresql (takes ~15m CPU time for baseline qemu) differs:
 
 **Baseline x86_64-linux-user qemu**:
+We averaged the result from 3 trial runs, each.
 ```
 CPU Time: 14 minutes 40.3 s
 User Time: 53 minutes 47.5 s
@@ -24,6 +26,15 @@ User Time: 53 minutes 47.5 s
 CPU Time: 16 minutes 46.8 s
 User Time: 57 minutes 39.6 s
 ```
+
+## Running autotools `./configure` via userspace qemu for `postgresql`
+We averaged the result from 3 trial runs, each.
+**Baseline qemu**: 2m20s
+
+**HCS-enabled qemu**: 2m38s
+
+The differences are small, since `./configure` involves only clang runs of small C programs and a lot of other commands, which contribute to the noise.
+
 ## Other statistics
 
 Utilizing PGO information, our HCS pass identified and tried to split **4332** regions inside `qemu` in total. Of the 4332 regions, we extracted **2911** regions into cold functions. The remaining regions were deemed unprofitable to split; see the log file for penalty/benefit deltas of individual regions for details: https://github.com/ruijiefang/qemu_hotcoldsplit_output/commit/023884091555f1809920f579b618c229aefe539f#diff-cb27c004cbf0f2086c4349d87441420e.
