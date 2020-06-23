@@ -7,6 +7,8 @@ After gathering profiling data, I recompiled qemu with PGO and with hotcoldsplit
  2. I changed the node attributes when printing out DOT CFGs: for BBs identified as cold, they are outlined in red; for BBs identified as extracted, they are outlined in red and filled with yellow color. Note that these are BBs within the original function; the newly created cold function isn't printed out since we're primarily interested in how HCS identifies cold blocks.
  3. I changed HotColdSplitting pass to first print out all identified cold/extracted blocks, and then extract them.
 
+The code is very messy, but it suffices for our experiment's sake ;)
+
 ## x86_64 Whole System Emulation: Ubuntu 18.04 Startup+Shutdown Time
 
 **Plot**
