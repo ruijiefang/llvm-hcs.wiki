@@ -1,3 +1,10 @@
+## Summary
+
+After gathering profiling data, I recompiled qemu with PGO and with hotcoldsplitting enabled. For HCS-enabled compilation, I created a modified version of LLVM to facilitate printing out HCS-related statistics: https://github.com/ruijiefang/llvm-hcs/tree/arcpatch-D57265. I merged Vendant Kumar's D57265 patch (which added hotcoldsplit as cc1 option and scheduled HCS into -O2/-O3 passes), and added a bit of code into `HotColdSplitting.cpp`, `CFGPrinter.h`, `CFGPrinter.cpp`. The changes are as follows:
+ 1. I added two variables to the class `DotFuncInfo` that tells us if a BB is marked in HCS as cold or has been extracted.
+ 2. I changed the node attributes when printing out DOT CFGs: for BBs identified as cold, they are outlined in red; for BBs identified as extracted, they are outlined in red and filled with yellow color. Note that these are BBs within the original function; the newly created cold function isn't printed out since we're primarily interested in how HCS identifies cold blocks.
+ 3. I changed HotColdSplitting pass to first print out all identified cold/extracted blocks, and then extract them.
+
 ## x86_64 Whole System Emulation: Ubuntu 18.04 Startup+Shutdown Time
 
 **Plot**
