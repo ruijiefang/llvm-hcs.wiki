@@ -10,6 +10,22 @@
 
 **HCS Output**: See https://github.com/ruijiefang/qemu_hotcoldsplit_output. Each image represents a function that contains a cold region/cold blocks. The splitted blocks are outlined in red and painted in yellow; the cold but not splitted (basically when HCS decides not to split based on the cost model) are outlined in red and painted in white.
 
+## What about userspace qemu?
+
+**Indeed**; we can see that the benchmark time for using userspace qemu running x86_64 LLVM to compile postgresql (takes ~15m CPU time for baseline qemu) differs:
+
+**Baseline x86_64-linux-user qemu**:
+```
+CPU Time: 14 minutes 40.3 s
+User Time: 53 minutes 47.5 s
+```
+
+**HCS x86_64-linux-user qemu**:
+```
+CPU Time: 16 minutes 46.8 s
+User Time: 57 minutes 39.6 s
+```
+
 ## For example:
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_accel_init_machine_OUTPUT.dot.png)
 This function contains an if.then block that has not been extracted.
