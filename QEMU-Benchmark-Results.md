@@ -14,17 +14,23 @@
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_accel_init_machine_OUTPUT.dot.png)
 This function contains an if.then block that has not been extracted.
 
+<hr>
 
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_acpi_pm_evt_read_OUTPUT.dot.png)
 In this function, we see that the entire region has been extracted into a new function.
 
+<hr>
 
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_aio_poll_OUTPUT.dot.png)
 This function contains both cold code that has been extracted (see the region with entry block if.then.i) and that has been deemed unecessary to extract by the cost model (see if.then5).
 
+<hr>
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_audio_cleanup_OUTPUT.dot.png)
 This function contains a very large cold region, all is extracted.
+
+<hr>
 
 ![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_bdrv_driver_preadv_OUTPUT.dot.png)
 This function contains two small blocks that have not been extracted (if.then15 and if.then59)
 
+<hr>
