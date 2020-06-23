@@ -76,3 +76,6 @@ This function contains a very large cold region, all is extracted.
 This function contains two small blocks that have not been extracted (if.then15 and if.then59)
 
 <hr>
+
+It is worth noting that some of the loops have been extracted into cold functions. A reasonable explanation is we haven't used some qemu emulation features: e.g. audio/video interfaces, so any sort of code that involves chores that initializes/cleans up these unused features will end up having a majority of the blocks marked as cold. There are, however, evidence that HCS works diligently to split out things like unvisited error handling blocks:
+![](https://raw.githubusercontent.com/ruijiefang/qemu_hotcoldsplit_output/master/HCS_bdrv_check_update_perm_OUTPUT.dot.png)
