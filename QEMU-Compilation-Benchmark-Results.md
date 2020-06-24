@@ -5,17 +5,21 @@ I collected profiling information of a complete QEMU compilation run from an ins
 ### Results
 
 Results are averaged across multiple runs, with frequency scaling disabled.
-
-PGO-enabled build: 
+Standard (Non-PGO) build:
 ```
 real    13m38s
 user    49m49s
 
 ```
+PGO-enabled build:
+```
+mean: 12m 23.28s (real)  45m 39.76s (user)
+
+```
 PGO+HCS build:
 ```
-real    13m35s
-user    49m37s
+mean: 12m 25s (real) 45m 25s (real)
+
 ```
 There is a _slight_ performance improvement, although rather insignificant.
 
