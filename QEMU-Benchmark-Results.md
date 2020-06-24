@@ -38,6 +38,18 @@ CPU Time: 16 minutes 46.8 s
 User Time: 57 minutes 39.6 s
 ```
 
+
+PGO-enabled build:
+```
+mean: 12m 23.28s (real)  45m 39.76s (user)
+
+```
+PGO+HCS build:
+```
+mean: 12m 25s (real) 45m 25s (real)
+
+```
+
 ## Running autotools `./configure` via userspace qemu for `postgresql`
 We averaged the result from 3 trial runs, each.
 **Baseline qemu**: 2m20s
