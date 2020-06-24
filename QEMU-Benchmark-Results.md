@@ -25,28 +25,23 @@ The code is very messy, but it suffices for our experiment's sake ;)
 ### Invoking clang to compile `postgresql` via `qemu-x86_64`
 **Indeed**; we can see that the benchmark time for using userspace qemu running x86_64 LLVM to compile postgresql (takes ~15m CPU time for baseline qemu) differs:
 
-**Baseline x86_64-linux-user qemu**:
+non-PGO `-O2` baseline build:
 We averaged the result from 3 trial runs, each.
 ```
-CPU Time: 14 minutes 40.3 s
-User Time: 53 minutes 47.5 s
+mean: 14 min 40.3s (real) 53 min 47.5s (user)
 ```
-
-**HCS x86_64-linux-user qemu**:
-```
-CPU Time: 16 minutes 46.8 s
-User Time: 57 minutes 39.6 s
-```
-
-
 PGO-enabled build:
 ```
-mean: 12m 23.28s (real)  45m 39.76s (user)
-
+ mean: 12m 23.28s (real)  45m 39.76s (user)
 ```
-PGO+HCS build:
+PG+HCS build, delta threshold=-5
 ```
 mean: 12m 25s (real) 45m 25s (real)
+
+```
+PGO+HCS build:, delta threshold=0
+```
+mean: 12m 29.95s (real) 46m 4.717s (user)
 
 ```
 
