@@ -24,25 +24,41 @@ We averaged perf data across 6 runs. The standard deviation is shown in the righ
 ```
 icache miss percentage: 1.912%
 
-### Without placing cold functions in the same section
+### With splitting into cold section
 ```
-     6,362,617,959      instructions              #    1.24  insn per cycle           ( +-  0.68% )                                                                                             
-     1,077,844,624      branches                  #   27.950 M/sec                    ( +-  0.58% )                                                                                             
-        18,162,748      branch-misses             #    1.69% of all branches          ( +-  0.59% )                                         
-        36,445,758      icache.misses             #    0.945 M/sec                    ( +-  0.49% )                                                                                             
-     1,812,236,990      icache.hit                #   46.994 M/sec                    ( +-  0.86% )          
-      38.692907455 seconds time elapsed                                          ( +-  0.17% )  
-```
-icache miss percentage: 2.012%
+      38212.371184      task-clock (msec)         #    0.994 CPUs utilized            ( +-  0.14% )
+            11,010      context-switches          #    0.288 K/sec                    ( +-  8.85% )
+               249      cpu-migrations            #    0.007 K/sec                    ( +- 42.13% )
+             9,854      page-faults               #    0.258 K/sec                    ( +-  1.33% )
+     3,756,725,090      cycles                    #    0.098 GHz                      ( +-  1.61% )
+     2,428,286,682      instructions              #    0.65  insn per cycle           ( +-  2.18% )
+       489,387,637      branches                  #   12.807 M/sec                    ( +-  1.80% )
+        15,260,406      branch-misses             #    3.12% of all branches          ( +-  1.26% )
+        33,658,280      L1-icache-load-misses                                         ( +-  1.94% )
+        33,658,280      icache.misses             #    0.881 M/sec                    ( +-  1.94% )
+     1,738,128,851      icache.hit                #   45.486 M/sec                    ( +-  1.84% )
 
-### With placing cold functions in the same section
+      38.433942833 seconds time elapsed                                          ( +-  0.18% )
+
 ```
-     6,455,092,850      instructions              #    1.25  insn per cycle           ( +-  2.52% )
-     1,093,595,548      branches                  #   28.352 M/sec                    ( +-  2.37% )
-        18,432,321      branch-misses             #    1.69% of all branches          ( +-  2.68% )
-        34,524,517      L1-icache-load-misses                                         ( +-  3.70% )
-        34,524,517      icache.misses             #    0.895 M/sec                    ( +-  3.70% )
-     1,862,240,225      icache.hit                #   48.280 M/sec                    ( +-  3.66% )
-      38.730258754 seconds time elapsed                                          ( +-  0.28% )
+icache miss percentage: 1.936%
+
+### Without splitting into cold section
 ```
-icache miss percentage: 1.854%
+
+      38146.482805      task-clock (msec)         #    0.995 CPUs utilized            ( +-  0.11% )
+            10,248      context-switches          #    0.269 K/sec                    ( +-  3.06% )
+               125      cpu-migrations            #    0.003 K/sec                    ( +-  3.55% )
+             9,741      page-faults               #    0.255 K/sec                    ( +-  1.36% )
+     3,682,423,565      cycles                    #    0.097 GHz                      ( +-  0.43% )
+     2,361,489,614      instructions              #    0.64  insn per cycle           ( +-  0.43% )
+       477,946,914      branches                  #   12.529 M/sec                    ( +-  0.42% )
+        15,056,133      branch-misses             #    3.15% of all branches          ( +-  0.37% )
+        33,003,254      L1-icache-load-misses                                         ( +-  0.48% )
+        33,003,254      icache.misses             #    0.865 M/sec                    ( +-  0.48% )
+     1,691,043,021      icache.hit                #   44.330 M/sec                    ( +-  0.38% )
+
+      38.337958217 seconds time elapsed                                          ( +-  0.13% )
+
+```
+icache miss percentage: 1.952%
