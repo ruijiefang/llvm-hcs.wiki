@@ -11,7 +11,7 @@ dhry2
 A script is registered to crontab on the guest qemu OS to perform these benchmarks upon startup, and then shutdown the system immediately.
 
 ## Results
-The runtime did not change, but we do see an improvement in icache misses:
+We averaged perf data across 6 runs. The standard deviation is shown in the right column. The runtime did not change, but we do see an improvement in icache misses:
 
 ### Baseline (PGO)
 ```
