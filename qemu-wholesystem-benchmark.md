@@ -22,6 +22,7 @@ The runtime did not change, but we do see an improvement in icache misses:
      1,803,675,781      icache.hit                #   46.785 M/sec                    ( +-  0.71% )  
      38.66 seconds (stddev: +- 0.12%)
 ```
+icache miss percentage: 1.912%
 
 ### Without placing cold functions in the same section
 ```
@@ -32,6 +33,7 @@ The runtime did not change, but we do see an improvement in icache misses:
      1,812,236,990      icache.hit                #   46.994 M/sec                    ( +-  0.86% )          
       38.692907455 seconds time elapsed                                          ( +-  0.17% )  
 ```
+icache miss percentage: 2.012%
 
 ### With placing cold functions in the same section
 ```
@@ -43,3 +45,4 @@ The runtime did not change, but we do see an improvement in icache misses:
      1,862,240,225      icache.hit                #   48.280 M/sec                    ( +-  3.66% )
       38.730258754 seconds time elapsed                                          ( +-  0.28% )
 ```
+icache miss percentage: 1.854%
