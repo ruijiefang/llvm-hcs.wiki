@@ -7,6 +7,8 @@ Number of cold regions: 152048 <br>
 Number of extracted regions: 69444 <br>
 Number of blocks with small penalty: 79612 <br>
 Number of inlined functions: 4523555 <br>
+Talos benchmark mean: 961.3 seconds <br>
+Talos benchmark medean: 961 seconds <br>
 
 # PGO+Inliner calls HCS
 Number of cold regions: 157166 <br>
