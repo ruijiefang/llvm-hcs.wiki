@@ -1,5 +1,5 @@
 # Baseline
-Talos benchmark mean: 1015.7777777777778 seconds <br>
+Talos benchmark mean: 1015.8 seconds <br>
 Talos benchmark median: 1015.0 seconds <br>
 
 # PGO+naive HCS
