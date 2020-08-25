@@ -48,7 +48,7 @@ Baseline:
 
        3.367710560 seconds time elapsed
 
-
+```
 
 ## x86_64 Whole System Emulation: Ubuntu 18.04 Startup+Shutdown Time
 
