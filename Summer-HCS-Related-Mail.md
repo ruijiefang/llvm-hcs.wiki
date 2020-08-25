@@ -1,1 +1,0 @@
- 1. Announcement (http://lists.llvm.org/pipermail/llvm-dev/2020-May/141974.html, http://lists.llvm.org/pipermail/llvm-dev/2020-June/141980.html)
